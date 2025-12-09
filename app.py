@@ -23,7 +23,8 @@ def init_db():
             name TEXT NOT NULL,
             category TEXT NOT NULL,
             price INTEGER NOT NULL,
-            description TEXT
+            description TEXT,
+            image TEXT
         )
     ''')
     
@@ -57,21 +58,21 @@ def init_db():
         # Seed menu items
         menu_items = [
             # Starters
-            ('Signature Nachos', 'Starters', 850, 'Our customer favorite! Crispy tortilla chips loaded with cheese, jalapeños, and special sauce'),
-            ('Buffalo Bites', 'Starters', 750, 'Crispy chicken bites tossed in spicy buffalo sauce with ranch dip'),
+            ('Signature Nachos', 'Starters', 850, 'Our customer favorite! Crispy tortilla chips loaded with cheese, jalapeños, and special sauce', 'signature_nachos.png'),
+            ('Buffalo Bites', 'Starters', 750, 'Crispy chicken bites tossed in spicy buffalo sauce with ranch dip', 'buffalo_bites.png'),
             
             # Mains
-            ('Wild Mushroom Steak', 'Mains', 1850, 'Tender beef steak topped with sautéed wild mushrooms in creamy sauce'),
-            ('Chicken Parmesan Pasta', 'Mains', 1200, 'Breaded chicken breast over pasta with marinara sauce and melted mozzarella'),
-            ('Basil Pasta', 'Mains', 1100, 'Fresh pasta tossed in aromatic basil pesto with cherry tomatoes'),
-            ('Zinger Burger', 'Mains', 950, 'Crispy fried chicken burger with lettuce, tomato, and spicy mayo'),
+            ('Wild Mushroom Steak', 'Mains', 1850, 'Tender beef steak topped with sautéed wild mushrooms in creamy sauce', 'wild_mushroom_steak.png'),
+            ('Chicken Parmesan Pasta', 'Mains', 1200, 'Breaded chicken breast over pasta with marinara sauce and melted mozzarella', 'chicken_parmesan_pasta.png'),
+            ('Basil Pasta', 'Mains', 1100, 'Fresh pasta tossed in aromatic basil pesto with cherry tomatoes', 'basil_pasta.png'),
+            ('Zinger Burger', 'Mains', 950, 'Crispy fried chicken burger with lettuce, tomato, and spicy mayo', 'zinger_burger.png'),
             
             # Drinks
-            ('Mint Margarita', 'Drinks', 350, 'Refreshing mint and lemon drink, perfect to beat the heat'),
-            ('Fresh Coffee', 'Drinks', 300, 'Freshly brewed aromatic coffee to complement your meal')
+            ('Mint Margarita', 'Drinks', 350, 'Refreshing mint and lemon drink, perfect to beat the heat', 'mint_margarita.png'),
+            ('Fresh Coffee', 'Drinks', 300, 'Freshly brewed aromatic coffee to complement your meal', 'fresh_coffee.png')
         ]
         
-        cursor.executemany('INSERT INTO menu_items (name, category, price, description) VALUES (?, ?, ?, ?)', menu_items)
+        cursor.executemany('INSERT INTO menu_items (name, category, price, description, image) VALUES (?, ?, ?, ?, ?)', menu_items)
     
     # Check if reviews exist
     cursor.execute('SELECT COUNT(*) FROM reviews')
