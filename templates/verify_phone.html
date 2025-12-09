@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}Verify Phone - Sage Cafe and Grill{% endblock %}
+
+{% block content %}
+<section class="verify-phone-section">
+    <div class="container">
+        <div class="verify-container">
+            <div class="verify-card">
+                <div class="verify-header">
+                    <h1>Verify Your Phone Number</h1>
+                    <p>We need to verify your phone number to process your orders</p>
+                </div>
+
+                <div class="verify-content">
+                    <div id="phone-step" class="verify-step active">
+                        <form id="phone-form">
+                            <div class="form-group">
+                                <label for="phone-number">Phone Number *</label>
+                                <input type="tel" id="phone-number" name="phone" placeholder="+92 3XX XXXXXXX" required>
+                                <small>Enter your phone number with country code</small>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Generate OTP</button>
+                        </form>
+                    </div>
+
+                    <div id="otp-step" class="verify-step">
+                        <div class="otp-sent-message">
+                            <p>OTP has been generated for <strong id="phone-display"></strong></p>
+                            <p class="dev-otp-display"
+                                style="background: #FFF3CD; padding: 1rem; border-radius: 6px; margin-top: 1rem;">
+                                <strong>Development Mode:</strong> OTP is <span id="otp-code-display"
+                                    style="font-size: 1.5rem; color: #8A9A5B;"></span>
+                            </p>
+                        </div>
+
+                        <form id="otp-form">
+                            <div class="form-group">
+                                <label for="otp-code">Enter OTP *</label>
+                                <input type="text" id="otp-code" name="otp" placeholder="Enter 6-digit OTP"
+                                    maxlength="6" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Verify OTP</button>
+                            <button type="button" id="resend-otp" class="btn btn-secondary btn-block">Resend
+                                OTP</button>
+                        </form>
+                    </div>
+
+                    <div id="error-message" class="alert alert-error" style="display: none;"></div>
+                    <div id="success-message" class="alert alert-success" style="display: none;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const phoneForm = document.getElementById('phone-form');
+        const otpForm = document.getElementById('otp-form');
+        const phoneStep = document.getElementById('phone-step');
+        const otpStep = document.getElementById('otp-step');
+        const phoneInput = document.getElementById('phone-number');
+        const otpInput = document.getElementById('otp-code');
+        const phoneDisplay = document.getElementById('phone-display');
+        const otpCodeDisplay = document.getElementById('otp-code-display');
+        const errorMessage = document.getElementById('error-message');
+        const successMessage = document.getElementById('success-message');
+        const resendBtn = document.getElementById('resend-otp');
+
+        let currentPhone = '';
+
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+            successMessage.style.display = 'none';
+            setTimeout(() => { errorMessage.style.display = 'none'; }, 5000);
+        }
+
+        function showSuccess(message) {
+            successMessage.textContent = message;
+            successMessage.style.display = 'block';
+            errorMessage.style.display = 'none';
+            setTimeout(() => { successMessage.style.display = 'none'; }, 5000);
+        }
+
+        phoneForm.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            currentPhone = phoneInput.value;
+
+            try {
+                const response = await fetch('/verify-phone', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'generate_otp', phone: currentPhone })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    phoneDisplay.textContent = currentPhone;
+                    otpCodeDisplay.textContent = data.otp_dev; // Development mode
+                    phoneStep.classList.remove('active');
+                    otpStep.classList.add('active');
+                    showSuccess('OTP generated successfully');
+                } else {
+                    showError(data.error || 'Failed to generate OTP');
+                }
+            } catch (error) {
+                showError('An error occurred. Please try again.');
+            }
+        });
+
+        otpForm.addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            try {
+                const response = await fetch('/verify-phone', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'verify_otp', phone: currentPhone, otp: otpInput.value })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showSuccess('Phone verified successfully! Redirecting...');
+                    setTimeout(() => { window.location.href = '/profile'; }, 2000);
+                } else {
+                    showError(data.error || 'Invalid OTP');
+                }
+            } catch (error) {
+                showError('An error occurred. Please try again.');
+            }
+        });
+
+        resendBtn.addEventListener('click', function () {
+            phoneStep.classList.add('active');
+            otpStep.classList.remove('active');
+            otpInput.value = '';
+        });
+    });
+</script>
+{% endblock %}

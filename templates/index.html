@@ -3,15 +3,148 @@
 {% block title %}Home - Sage Cafe and Grill{% endblock %}
 
 {% block content %}
-<!-- Hero Section -->
-<section class="hero">
-    <div class="hero-overlay"></div>
-    <div class="hero-content">
-        <h1 class="hero-title">Experience the Best Steaks & Pastas in Islamabad</h1>
-        <p class="hero-subtitle">Where rustic charm meets culinary excellence</p>
-        <a href="{{ url_for('order') }}" class="btn btn-primary btn-large">Order Now</a>
+<!-- Hero Section with Image Slider -->
+<section class="hero-slider">
+    <div class="slider-container">
+        <!-- Slider Images -->
+        <div class="slider-track" id="slider-track">
+            <div class="slider-image active"
+                style="background-image: url('{{ url_for('static', filename='images/wild_mushroom_steak.png') }}');">
+                <div class="slider-overlay"></div>
+            </div>
+            <div class="slider-image"
+                style="background-image: url('{{ url_for('static', filename='images/chicken_parmesan_pasta.png') }}');">
+                <div class="slider-overlay"></div>
+            </div>
+            <div class="slider-image"
+                style="background-image: url('{{ url_for('static', filename='images/signature_nachos.png') }}');">
+                <div class="slider-overlay"></div>
+            </div>
+            <div class="slider-image"
+                style="background-image: url('{{ url_for('static', filename='images/basil_pasta.png') }}');">
+                <div class="slider-overlay"></div>
+            </div>
+        </div>
+
+        <!-- Hero Content (overlays images) -->
+        <div class="hero-content-slider">
+            <h1 class="hero-title-slider">Experience the Best Steaks & Pastas in Islamabad</h1>
+            <p class="hero-subtitle-slider">Where rustic charm meets culinary excellence</p>
+            <a href="{{ url_for('order') }}" class="btn btn-primary-modern btn-large">Order Now</a>
+        </div>
+
+        <!-- Navigation Arrows -->
+        <button class="slider-arrow slider-arrow-left" id="slider-prev" aria-label="Previous image">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+        </button>
+        <button class="slider-arrow slider-arrow-right" id="slider-next" aria-label="Next image">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+        </button>
+
+        <!-- Indicators -->
+        <div class="slider-indicators" id="slider-indicators">
+            <button class="indicator active" data-index="0"></button>
+            <button class="indicator" data-index="1"></button>
+            <button class="indicator" data-index="2"></button>
+            <button class="indicator" data-index="3"></button>
+        </div>
     </div>
 </section>
+
+<script>
+    // Image Slider Implementation
+    (function () {
+        const sliderTrack = document.getElementById('slider-track');
+        const slides = document.querySelectorAll('.slider-image');
+        const prevBtn = document.getElementById('slider-prev');
+        const nextBtn = document.getElementById('slider-next');
+        const indicators = document.querySelectorAll('.indicator');
+
+        let currentIndex = 0;
+        const totalSlides = slides.length;
+        let autoplayInterval;
+
+        function goToSlide(index) {
+            // Remove active class from all slides and indicators
+            slides.forEach(slide => slide.classList.remove('active'));
+            indicators.forEach(indicator => indicator.classList.remove('active'));
+
+            // Add active class to current slide and indicator
+            slides[index].classList.add('active');
+            indicators[index].classList.add('active');
+
+            currentIndex = index;
+        }
+
+        function nextSlide() {
+            const nextIndex = (currentIndex + 1) % totalSlides;
+            goToSlide(nextIndex);
+        }
+
+        function prevSlide() {
+            const prevIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+            goToSlide(prevIndex);
+        }
+
+        // Event Listeners
+        prevBtn.addEventListener('click', () => {
+            prevSlide();
+            resetAutoplay();
+        });
+
+        nextBtn.addEventListener('click', () => {
+            nextSlide();
+            resetAutoplay();
+        });
+
+        indicators.forEach(indicator => {
+            indicator.addEventListener('click', () => {
+                const index = parseInt(indicator.getAttribute('data-index'));
+                goToSlide(index);
+                resetAutoplay();
+            });
+        });
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                prevSlide();
+                resetAutoplay();
+            } else if (e.key === 'ArrowRight') {
+                nextSlide();
+                resetAutoplay();
+            }
+        });
+
+        // Autoplay
+        function startAutoplay() {
+            autoplayInterval = setInterval(nextSlide, 5000); // 5 seconds
+        }
+
+        function resetAutoplay() {
+            clearInterval(autoplayInterval);
+            startAutoplay();
+        }
+
+        // Start autoplay on load
+        startAutoplay();
+
+        // Pause on hover
+        sliderTrack.addEventListener('mouseenter', () => {
+            clearInterval(autoplayInterval);
+        });
+
+        sliderTrack.addEventListener('mouseleave', () => {
+            startAutoplay();
+        });
+    })();
+</script>
 
 <!-- About Section -->
 <section class="about-section">
@@ -20,32 +153,34 @@
             <h2>Welcome to Sage Cafe & Grill</h2>
             <div class="about-text">
                 <p>
-                    Nestled in the heart of <strong>F-7 Markaz, Islamabad</strong>, Sage Cafe and Grill offers 
-                    a unique dining experience that combines cozy ambiance with exceptional cuisine. 
-                    Our rustic and trendy atmosphere makes us the perfect destination for gatherings 
+                    Nestled in the heart of <strong>F-7 Markaz, Islamabad</strong>, Sage Cafe and Grill offers
+                    a unique dining experience that combines cozy ambiance with exceptional cuisine.
+                    Our rustic and trendy atmosphere makes us the perfect destination for gatherings
                     with friends and family.
                 </p>
                 <p>
-                    From our signature nachos that customers rave about, to our perfectly grilled steaks 
-                    and artisanal pastas, every dish is crafted with passion and the finest ingredients. 
-                    Whether you're looking for a casual lunch or an intimate dinner, we've got you covered.
+                    From our signature nachos that customers rave about, to our perfectly grilled steaks
+                    and artisanal pastas, every dish is crafted with passion and the finest ingredients.
+                    Whether you're looking for a casual lunch or a memorable dinner, Sage Cafe delivers
+                    an unforgettable dining experience.
                 </p>
-                <div class="about-highlights">
-                    <div class="highlight-item">
-                        <div class="highlight-icon">🍽️</div>
-                        <h3>Quality Cuisine</h3>
-                        <p>Fresh ingredients, bold flavors</p>
-                    </div>
-                    <div class="highlight-item">
-                        <div class="highlight-icon">🏡</div>
-                        <h3>Cozy Atmosphere</h3>
-                        <p>Rustic charm meets modern comfort</p>
-                    </div>
-                    <div class="highlight-item">
-                        <div class="highlight-icon">❤️</div>
-                        <h3>Family Friendly</h3>
-                        <p>Perfect for all occasions</p>
-                    </div>
+            </div>
+
+            <div class="about-highlights">
+                <div class="highlight-item">
+                    <div class="highlight-icon">🍽️</div>
+                    <h3>Premium Cuisine</h3>
+                    <p>Fresh ingredients, exceptional flavors</p>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-icon">🏡</div>
+                    <h3>Cozy Atmosphere</h3>
+                    <p>Rustic charm meets modern comfort</p>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-icon">⭐</div>
+                    <h3>Top Rated</h3>
+                    <p>Loved by locals and visitors alike</p>
                 </div>
             </div>
         </div>
@@ -58,17 +193,18 @@
         <h2>Visit Us</h2>
         <div class="location-info">
             <div class="location-details">
-                <h3>📍 Address</h3>
+                <h3>📍 Location</h3>
                 <p>6-B, Bhittai Road</p>
                 <p>F-7 Markaz, Islamabad</p>
-                
+                <p>Pakistan</p>
+
                 <h3>🕐 Hours</h3>
                 <p>Open Daily</p>
                 <p><strong>12:00 PM - 12:00 AM</strong></p>
-                
+
                 <div class="cta-buttons">
-                    <a href="{{ url_for('menu') }}" class="btn btn-secondary">View Menu</a>
-                    <a href="{{ url_for('order') }}" class="btn btn-primary">Order Online</a>
+                    <a href="{{ url_for('menu') }}" class="btn btn-primary">View Menu</a>
+                    <a href="{{ url_for('order') }}" class="btn btn-secondary">Order Online</a>
                 </div>
             </div>
         </div>

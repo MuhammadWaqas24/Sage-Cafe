@@ -848,6 +848,230 @@ h3 {
     margin-top: 1rem;
 }
 
+/* Authentication Pages */
+.login-section,
+.verify-phone-section,
+.profile-section {
+    padding: 80px 0;
+    min-height: calc(100vh - 200px);
+}
+
+.login-container,
+.verify-container {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.login-card,
+.verify-card,
+.profile-card,
+.order-history-card {
+    background-color: var(--white);
+    padding: 3rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+}
+
+.login-header,
+.verify-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.login-header h1,
+.verify-header h1 {
+    color: var(--sage-green);
+    margin-bottom: 0.5rem;
+}
+
+.login-header p,
+.verify-header p {
+    color: var(--dark-gray);
+}
+
+.google-signin-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 12px 24px;
+    background-color: var(--white);
+    color: var(--dark-gray);
+    border: 2px solid var(--medium-gray);
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.google-signin-btn:hover {
+    border-color: var(--sage-green);
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+}
+
+.google-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.login-note {
+    margin-top: 2rem;
+    padding: 1rem;
+    background-color: var(--light-gray);
+    border-radius: 6px;
+    text-align: center;
+}
+
+.login-footer {
+    margin-top: 2rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--medium-gray);
+}
+
+/* Phone Verification */
+.verify-step {
+    display: none;
+}
+
+.verify-step.active {
+    display: block;
+}
+
+.otp-sent-message {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.alert {
+    padding: 1rem;
+    border-radius: 6px;
+    margin: 1rem 0;
+}
+
+.alert-error {
+    background-color: #F8D7DA;
+    color: #842029;
+    border: 1px solid #F5C2C7;
+}
+
+.alert-success {
+    background-color: #D1E7DD;
+    color: #0F5132;
+    border: 1px solid #BADBCC;
+}
+
+/* Profile Page */
+.profile-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.profile-header h1 {
+    color: var(--sage-green);
+}
+
+.profile-content {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    gap: 2rem;
+}
+
+.user-info-card {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.user-avatar img,
+.avatar-placeholder {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.avatar-placeholder {
+    background-color: var(--sage-green);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.user-details h2 {
+    color: var(--dark-gray);
+    margin-bottom: 0.5rem;
+}
+
+.user-email,
+.user-phone {
+    color: var(--dark-gray);
+    margin: 0.3rem 0;
+}
+
+.verified-badge {
+    color: #4CAF50;
+    font-weight: 600;
+    margin-left: 0.5rem;
+}
+
+.profile-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.order-history-card h2 {
+    color: var(--sage-green);
+    margin-bottom: 1.5rem;
+}
+
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.order-item-history {
+    padding: 1.5rem;
+    background-color: var(--light-gray);
+    border-radius: 8px;
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.order-id {
+    font-weight: 700;
+    color: var(--sage-green);
+}
+
+.order-date {
+    color: var(--medium-gray);
+    font-size: 0.9rem;
+}
+
+.no-orders {
+    text-align: center;
+    padding: 3rem 0;
+}
+
+.no-orders p {
+    margin-bottom: 1.5rem;
+    color: var(--dark-gray);
+}
+
 /* Footer */
 .footer {
     background-color: var(--dark-gray);
