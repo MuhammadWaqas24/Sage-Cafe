@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Order Online - Sage Cafe and Grill{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Order Online</h1>
+        <p>Build your perfect meal</p>
+    </div>
+</section>
+
+<section class="order-section">
+    <div class="container">
+        <div class="order-layout">
+            <!-- Menu Items -->
+            <div class="order-menu">
+                <h2>Select Items</h2>
+                {% for category, items in menu.items() %}
+                <div class="order-category">
+                    <h3>{{ category }}</h3>
+                    <div class="order-items">
+                        {% for item in items %}
+                        <div class="order-item" data-id="{{ item.id }}" data-name="{{ item.name }}"
+                            data-price="{{ item.price }}">
+                            <div class="order-item-info">
+                                <h4>{{ item.name }}</h4>
+                                <p>{{ item.description }}</p>
+                                <span class="item-price">PKR {{ item.price }}</span>
+                            </div>
+                            <button class="btn btn-small btn-add-to-cart">Add to Cart</button>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Cart -->
+            <div class="cart-panel">
+                <div class="cart-sticky">
+                    <h2>Your Cart</h2>
+                    <div id="cart-items" class="cart-items">
+                        <p class="empty-cart">Your cart is empty</p>
+                    </div>
+                    <div class="cart-summary">
+                        <div class="cart-total">
+                            <span>Total:</span>
+                            <span id="cart-total">PKR 0</span>
+                        </div>
+                    </div>
+                    <button id="checkout-btn" class="btn btn-primary btn-block" disabled>Proceed to Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Checkout Modal -->
+<div id="checkout-modal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close">&times;</span>
+        <h2>Checkout</h2>
+        <form id="checkout-form">
+            <div class="form-group">
+                <label for="customer-name">Full Name *</label>
+                <input type="text" id="customer-name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="customer-phone">Phone Number *</label>
+                <input type="tel" id="customer-phone" name="phone" required>
+            </div>
+            <div class="form-group">
+                <label for="customer-address">Delivery Address *</label>
+                <textarea id="customer-address" name="address" rows="3" required></textarea>
+            </div>
+            <div class="form-summary">
+                <h3>Order Summary</h3>
+                <div id="modal-cart-items"></div>
+                <div class="modal-total">
+                    <strong>Total: <span id="modal-total">PKR 0</span></strong>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Place Order</button>
+        </form>
+    </div>
+</div>
+
+<!-- Success Modal -->
+<div id="success-modal" class="modal">
+    <div class="modal-content">
+        <div class="success-icon">✓</div>
+        <h2>Thank You for Your Order!</h2>
+        <p>Your order has been received and is being prepared.</p>
+        <p>We'll contact you shortly at the provided phone number.</p>
+        <button id="close-success" class="btn btn-primary">Continue Shopping</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}

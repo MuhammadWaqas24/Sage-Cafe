@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Reviews - Sage Cafe and Grill{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Customer Reviews</h1>
+        <p>See what our customers are saying</p>
+    </div>
+</section>
+
+<section class="reviews-section">
+    <div class="container">
+        <!-- Write Review Form -->
+        <div class="review-form-container">
+            <h2>Write a Review</h2>
+            <form id="review-form">
+                <div class="form-group">
+                    <label for="review-name">Your Name *</label>
+                    <input type="text" id="review-name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="review-rating">Rating *</label>
+                    <div class="star-rating">
+                        <input type="radio" id="star5" name="rating" value="5" required>
+                        <label for="star5">★</label>
+                        <input type="radio" id="star4" name="rating" value="4">
+                        <label for="star4">★</label>
+                        <input type="radio" id="star3" name="rating" value="3">
+                        <label for="star3">★</label>
+                        <input type="radio" id="star2" name="rating" value="2">
+                        <label for="star2">★</label>
+                        <input type="radio" id="star1" name="rating" value="1">
+                        <label for="star1">★</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="review-comment">Your Review *</label>
+                    <textarea id="review-comment" name="comment" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit Review</button>
+            </form>
+        </div>
+
+        <!-- Reviews List -->
+        <div class="reviews-list">
+            <h2>What Our Customers Say</h2>
+            <div id="reviews-container">
+                {% for review in reviews %}
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-author">
+                            <div class="author-avatar">{{ review.name[0] }}</div>
+                            <div>
+                                <h3>{{ review.name }}</h3>
+                                <div class="review-rating">
+                                    {% for i in range(review.rating) %}
+                                    <span class="star filled">★</span>
+                                    {% endfor %}
+                                    {% for i in range(5 - review.rating) %}
+                                    <span class="star">★</span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                        <span class="review-date">{{ review.created_at }}</span>
+                    </div>
+                    <p class="review-text">{{ review.comment }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
